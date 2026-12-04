@@ -1,4 +1,4 @@
-module github.com/snonux/timr
+module git.buetow.org/timr
 
 go 1.24.3
 

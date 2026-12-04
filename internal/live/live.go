@@ -4,11 +4,11 @@ import (
 	"fmt"
 	"time"
 
+	"git.buetow.org/timr/internal/ascii"
+	timrTimer "git.buetow.org/timr/internal/timer"
 	"github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 	"github.com/common-nighthawk/go-figure"
-	"github.com/snonux/timr/internal/ascii"
-	timrTimer "github.com/snonux/timr/internal/timer"
 )
 
 type tickMsg time.Time

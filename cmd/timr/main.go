@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/snonux/timr/internal/ascii"
-	"github.com/snonux/timr/internal/live"
-	"github.com/snonux/timr/internal/timer"
+	"git.buetow.org/timr/internal/ascii"
+	"git.buetow.org/timr/internal/live"
+	"git.buetow.org/timr/internal/timer"
 	tea "github.com/charmbracelet/bubbletea"
 )
 

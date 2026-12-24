@@ -34,31 +34,9 @@ func runCommand(args []string) (string, error) {
 
 	switch args[1] {
 	case "start":
-		rawStatus, err := timer.GetRawStatus()
-		if err != nil {
-			return "", err
-		}
-		status, err := strconv.ParseFloat(rawStatus, 64)
-		if err != nil {
-			return "", err
-		}
-		output, err = timer.StartTimer(status > 0)
-	case "cont":
-		fallthrough
-	case "continue":
-		rawStatus, err := timer.GetRawStatus()
-		if err != nil {
-			return "", err
-		}
-		status, err := strconv.ParseFloat(rawStatus, 64)
-		if err != nil {
-			return "", err
-		}
-		if status > 0 {
-			output, err = timer.StartTimer(true)
-		} else {
-			output = "Timer is at 0, cannot continue."
-		}
+		output, err = startTimer()
+	case "cont", "continue":
+		output, err = continueTimer()
 	case "stop", "pause":
 		output, err = timer.StopTimer()
 	case "status":
@@ -113,6 +91,40 @@ func runCommand(args []string) (string, error) {
 		return "", err
 	}
 	return output, nil
+}
+
+// startTimer starts the timer, which continues it if it already has time on it.
+//
+// startTimer and continueTimer are functions instead of inline cases in
+// runCommand because they need local errors: declared there with :=, these would
+// shadow the err that runCommand checks and hide a failure to save the timer.
+func startTimer() (string, error) {
+	elapsed, err := elapsedSeconds()
+	if err != nil {
+		return "", err
+	}
+	return timer.StartTimer(elapsed > 0)
+}
+
+// continueTimer starts the timer again, but only if it already has time on it.
+func continueTimer() (string, error) {
+	elapsed, err := elapsedSeconds()
+	if err != nil {
+		return "", err
+	}
+	if elapsed <= 0 {
+		return "Timer is at 0, cannot continue.", nil
+	}
+	return timer.StartTimer(true)
+}
+
+// elapsedSeconds returns the time on the timer, including a running session.
+func elapsedSeconds() (float64, error) {
+	rawStatus, err := timer.GetRawStatus()
+	if err != nil {
+		return 0, err
+	}
+	return strconv.ParseFloat(rawStatus, 64)
 }
 
 func printUsage() {
